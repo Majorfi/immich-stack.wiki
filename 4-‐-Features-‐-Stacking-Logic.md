@@ -49,8 +49,3 @@ PARENT_FILENAME_PROMOTE=COVER,sequence
 - `DRY_RUN=true` to preview impact.
 - `REPLACE_STACKS=true` for controlled updates.
 - `RESET_STACKS=true` only in once mode with explicit confirmation.
-
-## Related Pages
-
-- [Features - Custom Criteria](Features-Custom-Criteria)
-- [How-To - Debug Parent Selection](How-To-Debug-Parent-Selection)
