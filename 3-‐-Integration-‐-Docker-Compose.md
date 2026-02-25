@@ -47,8 +47,3 @@ Enable file logging:
 ```sh
 LOG_FILE=/app/logs/immich-stack.log
 ```
-
-## Related Pages
-
-- [Integration - Docker](Integration-Docker)
-- [Features - Cron Mode](Features-Cron-Mode)
