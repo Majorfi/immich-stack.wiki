@@ -34,9 +34,3 @@ RUN_MODE=cron
 CRON_INTERVAL=3600
 immich-stack
 ```
-
-## Related Pages
-
-- [Commands - Overview](Commands-Overview)
-- [Features - Stacking Logic](Features-Stacking-Logic)
-- [Troubleshooting](Troubleshooting)
