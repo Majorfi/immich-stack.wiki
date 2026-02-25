@@ -29,8 +29,3 @@ Created 50 stacks
 - Use separate keys per user.
 - Keep intervals realistic for aggregate library size.
 - Review logs per user for partial failures.
-
-## Related Pages
-
-- [Commands - Overview](Commands-Overview)
-- [Features - Cron Mode](Features-Cron-Mode)
