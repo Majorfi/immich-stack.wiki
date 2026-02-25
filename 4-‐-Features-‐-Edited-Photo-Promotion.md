@@ -35,8 +35,3 @@ Parent becomes `~5.jpg` with `biggestNumber`.
 - Ensure delimiters match your naming style.
 - Keep `biggestNumber` in promote list when using numeric edit suffixes.
 - Use dry-run to validate promotion ordering.
-
-## Related Pages
-
-- [Features - Stacking Logic](Features-Stacking-Logic)
-- [How-To - Debug Parent Selection](How-To-Debug-Parent-Selection)
