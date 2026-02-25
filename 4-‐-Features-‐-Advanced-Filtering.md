@@ -60,8 +60,3 @@ Summarize major improvements in advanced filtering and safer grouping behavior.
 CRITERIA='[{"key":"originalFileName","split":{"delimiters":["~","."],"index":0}}]' \
 immich-stack --criteria '{"mode":"advanced","groups":[{"operator":"OR","criteria":[{"key":"originalPath","split":{"delimiters":["/"],"index":2}},{"key":"localDateTime","delta":{"milliseconds":1000}}]}]}'
 ```
-
-## Related Pages
-
-- [Features - Custom Criteria](Features-Custom-Criteria)
-- [API Reference - CLI Usage](API-Reference-CLI-Usage)
