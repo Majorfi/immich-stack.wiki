@@ -1,5 +1,3 @@
-# Immich Stack Documentation
-
 ### Start Here
 - [[Home]]
 
