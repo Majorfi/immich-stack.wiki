@@ -53,8 +53,3 @@ Or if using Compose:
 ```sh
 docker compose ps
 ```
-
-## Related Pages
-
-- [Getting Started - Quick Start](Getting-Started-Quick-Start)
-- [Integration - Docker Compose](Integration-Docker-Compose)
