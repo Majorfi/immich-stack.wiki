@@ -1,8 +1,12 @@
 # Examples
 
+
 Common stacking scenarios and how to solve them with immich-auto-stack.
 
-## Defaults at a glance
+
+---
+
+**Defaults at a glance**
 
 These examples assume the defaults unless overridden:
 
@@ -24,7 +28,10 @@ These examples assume the defaults unless overridden:
     - Order matters in both promote lists.
     - `biggestNumber` only works on numeric suffixes **after delimiters found in your `originalFileName` split**. If you want `-1` / `_2` to count, add `-` or `_` to `split.delimiters`.
 
-## Quick verification
+
+---
+
+**Quick verification**
 
 Run in dry-run + debug to see grouping and parent selection in logs:
 
@@ -34,7 +41,10 @@ LOG_LEVEL=debug immich-stack --dry-run
 
 All grouping/parent-selection scenarios below have matching tests in `pkg/stacker/examples_test.go`.
 
-## RAW + JPEG Pairing
+
+---
+
+**RAW + JPEG Pairing**
 
 ### Canon / Nikon / Sony (same filename, different extension)
 
@@ -67,7 +77,10 @@ The default criteria splits on `~` and `.` to extract the base filename (`IMG_12
 
 **Solution:** Default configuration works. Both `.heic` and `.dng` are in the default extension promote list, with `.heic` having higher priority.
 
-## Google Pixel Photos
+
+---
+
+**Google Pixel Photos**
 
 ### Pixel RAW + JPEG (standard)
 
@@ -126,7 +139,10 @@ PARENT_FILENAME_PROMOTE=,night,cover,edit,crop,hdr,biggestNumber
 
 The leading empty string promotes files that do **not** contain `night` (or any other keyword), making the plain `.jpg` the parent.
 
-## Google Photos Edited Versions
+
+---
+
+**Google Photos Edited Versions**
 
 **Problem:** Google Photos exports include edited copies alongside originals:
 
@@ -150,7 +166,10 @@ PARENT_FILENAME_PROMOTE=,edit,cover,crop,hdr,biggestNumber
 
 The leading empty string promotes files that do **not** contain `edit` (or any other keyword), making the plain `vacation_sunset.jpg` the parent. Simply removing `edit` from the promote list is not enough — the alphabetical tiebreaker would still pick `vacation_sunset-edited.jpg` because `-` sorts before `.`.
 
-## RAW+JPEG with Lightroom Numeric Edits
+
+---
+
+**RAW+JPEG with Lightroom Numeric Edits**
 
 **Problem:** You shoot RAW+JPEG and use Lightroom to export edited versions with numeric suffixes. Your library contains:
 
@@ -172,7 +191,10 @@ The default `PARENT_FILENAME_PROMOTE` already includes `biggestNumber`, which pi
 
 This also works with the Pixel RAW naming pattern (`PXL_*.RAW-01.COVER.jpg` / `PXL_*.RAW-02.ORIGINAL.dng`) since the same split logic extracts the shared base. The default promote list includes `cover`, so the COVER JPEG can be selected as parent.
 
-## Photoshop Workflows
+
+---
+
+**Photoshop Workflows**
 
 ### RAW + JPEG + PSD (Photoshop Project Files)
 
@@ -264,7 +286,10 @@ PARENT_EXT_PROMOTE=.jpg,.png,.jpeg,.heic,.psd,.dng,.cr2
 
 This puts `IMG_1234-Edit.jpg` on top (contains "edit" + has `.jpg` extension priority over `.psd`).
 
-## Burst Photos
+
+---
+
+**Burst Photos**
 
 ### Camera Bursts with Shared Timestamp
 
@@ -307,7 +332,10 @@ The regex extracts `photo` from all three files, grouping them together. The `se
 
 Photos with completely different base filenames (e.g., `IMG_1234.jpg`, `IMG_1235.jpg`, `IMG_1236.jpg`) cannot be reliably grouped by filename since no shared portion can be extracted. Apple iPhone bursts fall into this category as they rely on EXIF BurstUUID metadata, which is not available through the Immich API.
 
-## Parent Selection Control
+
+---
+
+**Parent Selection Control**
 
 ### Always Show Processed Files on Top (Lightroom Behavior)
 
@@ -343,7 +371,10 @@ PARENT_FILENAME_PROMOTE=final,edit,crop,hdr,cover,biggestNumber
 
 Files containing "final" get highest priority, then "edit", etc.
 
-## Mixed Camera Setups
+
+---
+
+**Mixed Camera Setups**
 
 ### Multiple Cameras with Different Naming
 
@@ -395,7 +426,10 @@ CRITERIA='{
 
 The OR expression tries Pixel naming first, then Canon, then falls back to generic split. The AND with `localDateTime` ensures time proximity.
 
-## Docker Compose Full Example
+
+---
+
+**Docker Compose Full Example**
 
 A complete `docker-compose.yml` for Pixel RAW+JPEG with edited file promotion:
 
@@ -417,7 +451,10 @@ services:
 
 Common stacking scenarios and how to solve them with immich-auto-stack.
 
-## Defaults at a glance
+
+---
+
+**Defaults at a glance**
 
 These examples assume the defaults unless overridden:
 
@@ -440,7 +477,10 @@ These examples assume the defaults unless overridden:
 - `biggestNumber` only works on numeric suffixes **after delimiters found in your `originalFileName` split**.  
   If you want `-1` / `_2` to count, add `-` or `_` to `split.delimiters`.
 
-## Quick verification
+
+---
+
+**Quick verification**
 
 Run in dry-run + debug to see grouping and parent selection in logs:
 
@@ -450,7 +490,10 @@ LOG_LEVEL=debug immich-stack --dry-run
 
 All grouping/parent-selection scenarios below have matching tests in `pkg/stacker/examples_test.go`.
 
-## RAW + JPEG Pairing
+
+---
+
+**RAW + JPEG Pairing**
 
 ### Canon / Nikon / Sony (same filename, different extension)
 
@@ -483,7 +526,10 @@ The default criteria splits on `~` and `.` to extract the base filename (`IMG_12
 
 **Solution:** Default configuration works. Both `.heic` and `.dng` are in the default extension promote list, with `.heic` having higher priority.
 
-## Google Pixel Photos
+
+---
+
+**Google Pixel Photos**
 
 ### Pixel RAW + JPEG (standard)
 
@@ -542,7 +588,10 @@ PARENT_FILENAME_PROMOTE=,night,cover,edit,crop,hdr,biggestNumber
 
 The leading empty string promotes files that do **not** contain `night` (or any other keyword), making the plain `.jpg` the parent.
 
-## Google Photos Edited Versions
+
+---
+
+**Google Photos Edited Versions**
 
 **Problem:** Google Photos exports include edited copies alongside originals:
 
@@ -566,7 +615,10 @@ PARENT_FILENAME_PROMOTE=,edit,cover,crop,hdr,biggestNumber
 
 The leading empty string promotes files that do **not** contain `edit` (or any other keyword), making the plain `vacation_sunset.jpg` the parent. Simply removing `edit` from the promote list is not enough — the alphabetical tiebreaker would still pick `vacation_sunset-edited.jpg` because `-` sorts before `.`.
 
-## RAW+JPEG with Lightroom Numeric Edits
+
+---
+
+**RAW+JPEG with Lightroom Numeric Edits**
 
 **Problem:** You shoot RAW+JPEG and use Lightroom to export edited versions with numeric suffixes. Your library contains:
 
@@ -588,7 +640,10 @@ The default `PARENT_FILENAME_PROMOTE` already includes `biggestNumber`, which pi
 
 This also works with the Pixel RAW naming pattern (`PXL_*.RAW-01.COVER.jpg` / `PXL_*.RAW-02.ORIGINAL.dng`) since the same split logic extracts the shared base. The default promote list includes `cover`, so the COVER JPEG can be selected as parent.
 
-## Photoshop Workflows
+
+---
+
+**Photoshop Workflows**
 
 ### RAW + JPEG + PSD (Photoshop Project Files)
 
@@ -678,7 +733,10 @@ PARENT_EXT_PROMOTE=.jpg,.png,.jpeg,.heic,.psd,.dng,.cr2
 
 This puts `IMG_1234-Edit.jpg` on top (contains "edit" + has `.jpg` extension priority over `.psd`).
 
-## Burst Photos
+
+---
+
+**Burst Photos**
 
 ### Camera Bursts with Shared Timestamp
 
@@ -719,7 +777,10 @@ The regex extracts `photo` from all three files, grouping them together. The `se
 
 Photos with completely different base filenames (e.g., `IMG_1234.jpg`, `IMG_1235.jpg`, `IMG_1236.jpg`) cannot be reliably grouped by filename since no shared portion can be extracted. Apple iPhone bursts fall into this category as they rely on EXIF BurstUUID metadata, which is not available through the Immich API.
 
-## Parent Selection Control
+
+---
+
+**Parent Selection Control**
 
 ### Always Show Processed Files on Top (Lightroom Behavior)
 
@@ -755,7 +816,10 @@ PARENT_FILENAME_PROMOTE=final,edit,crop,hdr,cover,biggestNumber
 
 Files containing "final" get highest priority, then "edit", etc.
 
-## Mixed Camera Setups
+
+---
+
+**Mixed Camera Setups**
 
 ### Multiple Cameras with Different Naming
 
@@ -807,7 +871,10 @@ CRITERIA='{
 
 The OR expression tries Pixel naming first, then Canon, then falls back to generic split. The AND with `localDateTime` ensures time proximity.
 
-## Docker Compose Full Example
+
+---
+
+**Docker Compose Full Example**
 
 A complete `docker-compose.yml` for Pixel RAW+JPEG with edited file promotion:
 
