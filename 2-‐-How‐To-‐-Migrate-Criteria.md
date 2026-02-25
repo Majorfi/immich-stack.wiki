@@ -43,8 +43,3 @@ CONFIRM_RESET_STACK="I acknowledge all my current stacks will be deleted and new
 CRITERIA='[{"key":"originalFileName","split":{"delimiters":["."],"index":0}},{"key":"localDateTime","delta":{"milliseconds":1000}}]'
 immich-stack
 ```
-
-## Related Pages
-
-- [Features - Custom Criteria](Features-Custom-Criteria)
-- [Troubleshooting](Troubleshooting)
