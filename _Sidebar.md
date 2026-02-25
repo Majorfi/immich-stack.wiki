@@ -4,11 +4,12 @@
 
 ### Getting Started
 - [Getting Started](Getting-Started)
-- [Getting Started - Installation](Getting-Started-Installation)
-- [Getting Started - Quick Start](Getting-Started-Quick-Start)
-- [Getting Started - Configuration](Getting-Started-Configuration)
+- [Installation](Getting-Started-Installation)
+- [Quick Start](Getting-Started-Quick-Start)
+- [Configuration](Getting-Started-Configuration)
 - [Installation and Configuration](Installation-and-Configuration)
-- [Operations](Operations)
+
+### Commands
 - [Commands - Overview](Commands-Overview)
 - [Commands - Duplicates](Commands-Duplicates)
 - [Commands - Fix Trash](Commands-Fix-Trash)
