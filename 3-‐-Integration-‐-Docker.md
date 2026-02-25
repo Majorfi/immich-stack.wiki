@@ -44,8 +44,3 @@ docker stop immich-stack
 docker rm immich-stack
 docker run -d --name immich-stack --env-file .env -v ./logs:/app/logs majorfi/immich-stack:latest
 ```
-
-## Related Pages
-
-- [Integration - Docker Compose](Integration-Docker-Compose)
-- [API Reference - Environment Variables](API-Reference-Environment-Variables)
