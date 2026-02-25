@@ -46,8 +46,3 @@ immich-stack fix-trash --dry-run
 PARENT_FILENAME_PROMOTE=COVER,sequence
 immich-stack --dry-run
 ```
-
-## Next Steps
-
-- Tune behavior: [Getting Started - Configuration](Getting-Started-Configuration)
-- Understand grouping: [Features - Stacking Logic](Features-Stacking-Logic)
