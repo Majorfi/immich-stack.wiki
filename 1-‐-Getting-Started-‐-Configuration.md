@@ -70,8 +70,3 @@ PARENT_EXT_PROMOTE=.jpg,.png,.jpeg,.heic,.dng
 LOG_LEVEL=info
 LOG_FORMAT=text
 ```
-
-## Related Pages
-
-- [API Reference - Environment Variables](API-Reference-Environment-Variables)
-- [Features - Custom Criteria](Features-Custom-Criteria)
