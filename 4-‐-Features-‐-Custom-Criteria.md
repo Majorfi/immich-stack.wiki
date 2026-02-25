@@ -118,8 +118,3 @@ Define exactly how assets should be grouped using JSON criteria.
 - Start with legacy format.
 - Add complexity only when you need it.
 - Validate every change with dry-run before write mode.
-
-## Related Pages
-
-- [How-To - Migrate Criteria](How-To-Migrate-Criteria)
-- [How-To - Optimize Performance](How-To-Optimize-Performance)
