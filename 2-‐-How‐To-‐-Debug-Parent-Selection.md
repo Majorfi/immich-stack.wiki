@@ -69,8 +69,3 @@ DRY_RUN=true
 LOG_LEVEL=debug
 immich-stack
 ```
-
-## Related Pages
-
-- [Features - Stacking Logic](Features-Stacking-Logic)
-- [Troubleshooting](Troubleshooting)
