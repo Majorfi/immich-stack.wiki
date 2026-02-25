@@ -48,8 +48,3 @@ services:
 - Start with dry-run cycles first.
 - Use persistent logging (`LOG_FILE`) for incidents.
 - Monitor cycle duration and error rates.
-
-## Related Pages
-
-- [Features - Multi-User Support](Features-Multi-User-Support)
-- [How-To - Optimize Performance](How-To-Optimize-Performance)
