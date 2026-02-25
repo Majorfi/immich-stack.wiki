@@ -1,6 +1,8 @@
 # Navigation
 
 - [Home](Home)
+
+### Getting Started
 - [Getting Started](Getting-Started)
 - [Getting Started - Installation](Getting-Started-Installation)
 - [Getting Started - Quick Start](Getting-Started-Quick-Start)
