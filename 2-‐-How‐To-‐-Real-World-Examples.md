@@ -56,8 +56,3 @@ CRITERIA='{"mode":"advanced","expression":{"operator":"AND","children":[{"operat
 ```sh
 LOG_LEVEL=debug immich-stack --dry-run
 ```
-
-## Related Pages
-
-- [Features - Custom Criteria](Features-Custom-Criteria)
-- [How-To - Debug Parent Selection](How-To-Debug-Parent-Selection)
